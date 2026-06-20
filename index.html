@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grâce Académie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f0f4ff;
+            color: #1a2a6c;
+        }
+
+        nav {
+            background-color: #1a2a6c;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #ffffff;
+            color: #1a2a6c;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #1a2a6c, #4a7cf7);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .banner h1 {
+            font-size: 80px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-shadow: 4px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .banner p {
+            font-size: 24px;
+            margin-top: 20px;
+            color: #e0ecff;
+        }
+
+        .section {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(26, 42, 108, 0.15);
+            border-left: 8px solid #1a2a6c;
+        }
+
+        .section h2 {
+            font-size: 36px;
+            color: #1a2a6c;
+            border-bottom: 4px solid #4a7cf7;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section p, .section li {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #222;
+        }
+
+        .section ul {
+            list-style-type: square;
+            padding-left: 30px;
+        }
+
+        .section ul li {
+            margin: 12px 0;
+        }
+
+        /* Style du formulaire d'inscription */
+        .form-inscription {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .form-inscription input {
+            padding: 15px 20px;
+            border: 2px solid #dce3f0;
+            border-radius: 8px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .form-inscription input:focus {
+            outline: none;
+            border-color: #4a7cf7;
+            box-shadow: 0 0 0 3px rgba(74, 124, 247, 0.2);
+        }
+
+        .btn-inscription {
+            background: linear-gradient(135deg, #1a2a6c, #4a7cf7);
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-inscription:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 25px rgba(26, 42, 108, 0.3);
+        }
+
+        .btn-inscription:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Compteur d'inscrits */
+        .compteur-inscrits {
+            background: #e6eeff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .compteur-inscrits span {
+            color: #1a2a6c;
+            font-size: 32px;
+        }
+
+        /* Message de succès */
+        .message-succes {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 5px solid #28a745;
+            margin-top: 15px;
+            font-size: 18px;
+            display: none;
+        }
+
+        .btn-wa {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 18px 45px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-wa:hover {
+            transform: scale(1.05);
+            background-color: #1ebe5c;
+        }
+
+        .contact {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a2a6c;
+            background: #e6eeff;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        footer {
+            background-color: #1a2a6c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 16px;
+        }
+
+        .info-etudiants {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .info-etudiants .stat {
+            background: #f8faff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            border: 2px solid #e0e8f5;
+        }
+
+        @media (max-width: 700px) {
+            .banner h1 { font-size: 44px; }
+            .section { padding: 25px; }
+            .section h2 { font-size: 28px; }
+            nav { gap: 15px; }
+            nav a { font-size: 15px; padding: 8px 15px; }
+            .form-inscription { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#competences">Compétences</a>
+    <a href="#etudiants">Étudiants & Scolarité</a>
+    <a href="#historique">Historique</a>
+    <a href="#diplomes">Diplômes</a>
+    <a href="#contact">Contact</a>
+    <a href="#inscription">Inscription</a>
+</nav>
+
+<section id="accueil" class="banner">
+    <h1>GRÂCE ACADÉMIE</h1>
+    <p>L'excellence au service de la réussite numérique</p>
+</section>
+
+<section id="competences" class="section">
+    <h2>🎯 Compétences d'un étudiant en université numérique</h2>
+    <ul>
+        <li><strong>Autonomie numérique :</strong> maîtrise des outils collaboratifs (Teams, Google Workspace, Zoom).</li>
+        <li><strong>Programmation :</strong> bases en Python, JavaScript, HTML/CSS pour le développement web.</li>
+        <li><strong>Analyse de données :</strong> Excel, SQL, et initiation à l'intelligence artificielle.</li>
+        <li><strong>Cybersécurité :</strong> bonnes pratiques pour protéger ses données et son identité.</li>
+        <li><strong>Soft skills :</strong> communication à distance, gestion de projet agile, esprit critique.</li>
+    </ul>
+</section>
+
+<section id="etudiants" class="section">
+    <h2>📊 Effectifs & Scolarité</h2>
+    <div class="info-etudiants">
+        <div class="stat">
+            <p><strong>👨‍🎓 Étudiants inscrits :</strong></p>
+            <p style="font-size: 40px; color: #1a2a6c; font-weight: 900;" id="compteurEtudiants">305</p>
+        </div>
+        <div class="stat">
+            <p><strong>💰 Scolarité annuelle :</strong></p>
+            <p style="font-size: 28px; font-weight: bold;">500 000 FCFA</p>
+        </div>
+        <div class="stat">
+            <p><strong>💳 Paiement :</strong></p>
+            <p>2 tranches (250 000 FCFA)<br>ou mensuel (≈ 41 667 FCFA)</p>
+        </div>
+    </div>
+    <p><em>Possibilité de payer en espèces ou par virement bancaire.</em></p>
+</section>
+
+<section id="historique" class="section">
+    <h2>📖 Historique de Grâce Académie</h2>
+    <p><strong>📅 Création :</strong> 11 juin 2026</p>
+    <p><strong>👩‍🏫 Fondatrice :</strong> Dr KAMBIRE Grâce</p>
+    <p>🔹 Titulaire d'un <strong>Doctorat</strong> obtenu aux <strong>États-Unis</strong>, majeure de sa promotion.</p>
+    <p>🔹 Vision : former une nouvelle génération d'experts du numérique en Afrique.</p>
+</section>
+
+<section id="diplomes" class="section">
+    <h2>🎓 Diplômes proposés</h2>
+    <ul>
+        <li><strong>Licence Certifiée</strong> (Bac+3)</li>
+        <li><strong>Master Homologué</strong> (Bac+5)</li>
+        <li><strong>Doctorat</strong> (Bac+8)</li>
+    </ul>
+    <p style="margin-top:15px;">Tous nos diplômes sont reconnus par l'État et adaptés aux métiers d'avenir.</p>
+</section>
+
+<section id="contact" class="section">
+    <h2>📞 Contact</h2>
+    <div class="contact">📱 05 02 57 37 92</div>
+    <p style="margin-top:15px;">Email : contact@graceacademie.com (bientôt disponible)</p>
+</section>
+
+<!-- SECTION INSCRIPTION AVEC FORMULAIRE JAVASCRIPT -->
+<section id="inscription" class="section" style="text-align:center;">
+    <h2>📲 Inscription à l'université</h2>
+    <p style="font-size:20px; margin-bottom:10px;">Remplissez le formulaire ci-dessous pour vous inscrire :</p>
+
+    <form id="formInscription" class="form-inscription">
+        <input type="text" id="nom" placeholder="Votre nom complet" required>
+        <input type="email" id="email" placeholder="Votre adresse email" required>
+        <input type="tel" id="telephone" placeholder="Votre numéro de téléphone" required>
+        <button type="submit" class="btn-inscription" id="btnInscription">📝 S'inscrire</button>
+    </form>
+
+    <div id="messageSucces" class="message-succes">
+        ✅ Inscription réussie ! Bienvenue à Grâce Académie 🎉
+    </div>
+
+    <!-- Compteur d'étudiants inscrits -->
+    <div class="compteur-inscrits">
+        🎓 Total inscrits : <span id="totalInscrits">305</span>
+    </div>
+    <p style="margin-top:10px; font-size:16px; color:#666;">(Mise à jour automatique après chaque inscription)</p>
+
+    <!-- Lien WhatsApp conservé en complément -->
+    <div style="margin-top: 30px; border-top: 2px dashed #dce3f0; padding-top: 25px;">
+        <p style="font-size:18px; color:#555;">Vous pouvez aussi nous contacter directement sur WhatsApp :</p>
+        <a class="btn-wa" href="https://wa.me/2250502573792?text=Bienvenue%20à%20l'université%20Grâce%20Académie%20!%20Je%20souhaite%20m'inscrire." target="_blank">
+            💬 Nous contacter sur WhatsApp
+        </a>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 Grâce Académie — L'université numérique d'excellence
+</footer>
+
+<script>
+    // Initialisation du compteur d'étudiants (stocké dans le localStorage pour persistance)
+    let totalEtudiants = parseInt(localStorage.getItem('totalEtudiants')) || 305;
+
+    // Mise à jour de l'affichage du compteur
+    function mettreAJourCompteur() {
+        document.getElementById('totalInscrits').textContent = totalEtudiants;
+        document.getElementById('compteurEtudiants').textContent = totalEtudiants;
+        localStorage.setItem('totalEtudiants', totalEtudiants);
+    }
+
+    // Affichage initial
+    mettreAJourCompteur();
+
+    // Gestion du formulaire d'inscription
+    document.getElementById('formInscription').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Récupération des valeurs
+        const nom = document.getElementById('nom').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const telephone = document.getElementById('telephone').value.trim();
+
+        // Validation simple
+        if (!nom || !email || !telephone) {
+            alert('Veuillez remplir tous les champs.');
+            return;
+        }
+
+        // Vérification simple du format email
+        if (!email.includes('@') || !email.includes('.')) {
+            alert('Veuillez entrer une adresse email valide.');
+            return;
+        }
+
+        // Incrémentation du nombre d'étudiants
+        totalEtudiants++;
+        mettreAJourCompteur();
+
+        // Affichage du message de succès
+        const message = document.getElementById('messageSucces');
+        message.style.display = 'block';
+        message.textContent = `✅ Félicitations ${nom} ! Vous êtes désormais inscrit(e) à Grâce Académie 🎉`;
+
+        // Réinitialisation du formulaire
+        document.getElementById('formInscription').reset();
+
+        // Effacement du message après 8 secondes
+        setTimeout(() => {
+            message.style.display = 'none';
+        }, 8000);
+
+        // Enregistrement dans une liste d'inscrits (optionnel - visible dans la console)
+        const inscrits = JSON.parse(localStorage.getItem('listeInscrits')) || [];
+        inscrits.push({ nom, email, telephone, date: new Date().toLocaleString() });
+        localStorage.setItem('listeInscrits', JSON.stringify(inscrits));
+        console.log('📋 Liste des inscrits :', inscrits);
+    });
+
+    // Affichage du nombre d'inscrits depuis le localStorage au chargement
+    window.addEventListener('load', function() {
+        const sauvegarde = localStorage.getItem('totalEtudiants');
+        if (sauvegarde) {
+            totalEtudiants = parseInt(sauvegarde);
+            mettreAJourCompteur();
+        }
+    });
+</script>
+
+</body>
+</html>
